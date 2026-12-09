@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7f5f0" />
+<meta name="description" content="About Harshita, who researches and writes about artificial intelligence and technology." />
+<title>About — Harshita.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+ <div class="wrap topbar-in">
+  <a class="brand" href="harshita-ai-homepage.html" aria-label="Harshita.ai home"><img src="assets/img/harshita-ai-logo-transparent.png" height="60"></a>
+  <nav class="nav" aria-label="Main navigation"><a href="articles.html">Articles</a><a href="blog.html">Blogs</a><a href="whitepapers.html">Whitepapers</a><a href="personalities.html">Personalities</a><a href="about.html" class="active">About</a></nav>
+  <div class="nav-actions"><button class="search-icon" aria-label="Focus search" onclick="location.href='harshita-ai-homepage.html#personSearch'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg></button><a class="btn" href="#subscribe"><span>Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+ </div>
+  <nav class="mobile-panel" id="mobilePanel"><a href="articles.html">Articles</a><a href="blog.html">Blogs</a><a href="whitepapers.html">Whitepapers</a><a href="personalities.html">Personalities</a><a href="about.html">About</a><a href="#subscribe">Subscribe</a></nav>
+</header>
+<main>
+
+<div class="wrap"><div class="crumbs"><a href="harshita-ai-homepage.html">Home</a> / About</div>
+<section class="about"><div class="art o" data-mono="H"></div><div>
+<div class="eyebrow">About the writer</div>
+<div class="page-head" style="border:0;padding:0;display:block"><h1>Hi, I’m Harshita<em>.</em></h1></div>
+<div class="prose" style="margin-top:26px"><p>[Edit this] I research and write about artificial intelligence — how the models actually work, where the technology is heading, and the people who built it.</p><p>Harshita.ai is where that work lives: long-form articles, shorter blog notes and in-depth whitepapers. Every piece starts from the original research papers, model documentation and expert interviews, and is written for curious readers — no maths degree or hype required.</p><p>If you’d like to collaborate, commission a whitepaper or just say hello, I’d love to hear from you.</p></div>
+<div style="display:flex;gap:16px;margin-top:20px"><a class="btn" href="mailto:hello@harshita.ai">Get in touch →</a><a class="btn btn-outline" href="articles.html">Read my work</a></div>
+</div></section>
+<div class="principles" id="method"><div><b>01</b><h3>Research first</h3><p>Original papers, documentation and expert interviews before a single word is written.</p></div><div><b>02</b><h3>No hype</h3><p>Claims are checked, benchmarks are sourced, and every piece lists its references.</p></div><div><b>03</b><h3>Written to last</h3><p>Explainers built around ideas, not this week’s headlines.</p></div></div>
+</div>
+
+</main>
+<section class="cta" id="subscribe"><div class="wrap"><div><div class="eyebrow" style="color:#f5f2eb">The Harshita letter</div><h2 style="margin-top:14px">AI, explained — once a fortnight.</h2></div><form onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Subscribe →</button></form></div></section>
+<footer class="footer" id="footer"><div class="wrap"><div class="footer-main"><div class="footer-about"><div class="footer-brand"><img src="assets/img/Harshita.ai-dark.png" height="40"></div><p>The personal writing home of Harshita — research-led articles, blogs and whitepapers on artificial intelligence and the technology shaping what comes next.</p><div class="socials"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="X">X</a></div></div><div class="footer-col"><strong>Explore</strong><a href="personalities.html">AI Pioneers</a><a href="articles.html">Topics</a><a href="harshita-ai-homepage.html#stories">Latest stories</a><a href="whitepapers.html">Research</a></div><div class="footer-col"><strong>Writing</strong><a href="articles.html">Articles</a><a href="blog.html">Blogs</a><a href="whitepapers.html">Whitepapers</a><a href="about.html#method">How I research</a></div><div class="footer-col"><strong>Company</strong><a href="about.html">About</a><a href="mailto:hello@harshita.ai">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div></div><div class="footer-bottom"><span>© 2026 Harshita.ai. All rights reserved.</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div></div></div></footer>
+<script>
+document.getElementById('menuToggle').onclick=()=>document.getElementById('mobilePanel').classList.toggle('open');
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+document.querySelectorAll('.filters').forEach(f=>f.addEventListener('click',e=>{if(!e.target.classList.contains('chip'))return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const k=e.target.dataset.f;document.querySelectorAll('[data-cat]').forEach(el=>el.style.display=(k==='all'||el.dataset.cat.split(' ').includes(k))?'':'none')}));
+</script>
+</body>
+</html>

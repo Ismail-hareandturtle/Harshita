@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7f5f0" />
+<meta name="description" content="How transformers learned to pay attention — an explainer by Harshita on the idea behind modern AI." />
+<title>How transformers learned to pay attention — Harshita.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+ <div class="wrap topbar-in">
+  <a class="brand" href="harshita-ai-homepage.html" aria-label="Harshita.ai home"><img src="assets/img/harshita-ai-logo-transparent.png" height="60"></a>
+  <nav class="nav" aria-label="Main navigation"><a href="articles.html" class="active">Articles</a><a href="blog.html">Blogs</a><a href="whitepapers.html">Whitepapers</a><a href="personalities.html">Personalities</a><a href="about.html">About</a></nav>
+  <div class="nav-actions"><button class="search-icon" aria-label="Focus search" onclick="location.href='harshita-ai-homepage.html#personSearch'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg></button><a class="btn" href="#subscribe"><span>Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+ </div>
+  <nav class="mobile-panel" id="mobilePanel"><a href="articles.html">Articles</a><a href="blog.html">Blogs</a><a href="whitepapers.html">Whitepapers</a><a href="personalities.html">Personalities</a><a href="about.html">About</a><a href="#subscribe">Subscribe</a></nav>
+</header>
+<main>
+
+<div class="wrap"><div class="crumbs"><a href="harshita-ai-homepage.html">Home</a> / <a href="articles.html">Articles</a> / Machine Learning</div>
+<header class="read-head"><span class="tagline">Machine Learning · Explainer</span><h1>How transformers learned to pay attention</h1><p class="dek">In 2017, an eight-author paper from Google replaced recurrence with attention. Here’s how that one idea became the engine of modern AI.</p><div class="byline"><span class="avatar">H</span><span><b>Harshita</b> &nbsp;·&nbsp; Writer &amp; AI researcher</span></div><div class="meta"><span>Dec 2, 2026</span><span>14 min read</span><span>4 sources</span></div></header>
+<div class="art hero-art" data-mono=""><img src="assets/img/attention.svg" alt="Self-attention heat map between the words of a sentence" loading="lazy"></div>
+<div class="read">
+<aside class="toc"><strong>In this piece</strong><a href="#s1">Before attention</a><a href="#s2">The 2017 paper</a><a href="#s3">How attention works</a><a href="#s4">Why it scaled</a><a href="#s5">What it means now</a></aside>
+<article class="prose">
+<p class="lead">For most of the 2010s, computers read language the way we read a ticker tape: one word at a time, left to right. Recurrent neural networks carried a running memory forward through each sentence — and the further a word sat from the one being predicted, the fainter its influence became.</p>
+<h2 id="s1">Before attention</h2>
+<p>Long short-term memory networks, introduced by Sepp Hochreiter and Jürgen Schmidhuber in 1997, helped models hold on to information for longer. But they still processed text step by step, which made training slow and hard to spread across many processors.</p>
+<p>In 2014, Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio added an “attention” mechanism to machine translation. Instead of squeezing a whole sentence into one fixed summary, the model could look back at every word of the source sentence while producing each word of the translation.</p>
+<h2 id="s2">The 2017 paper</h2>
+<p>In June 2017, eight researchers at Google published “Attention Is All You Need”. Their proposal, the Transformer, removed recurrence entirely. Every word could look at every other word at the same time, and the model learned which of those connections mattered. On standard English–German and English–French translation benchmarks it beat the best existing systems while costing far less to train.</p>
+<blockquote>“We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.”<cite>— Vaswani et al., “Attention Is All You Need”, 2017</cite></blockquote>
+<h2 id="s3">How attention works</h2>
+<p>Each word (strictly, each <em>token</em>) is turned into three vectors: a query, a key and a value. A token’s query is compared with every other token’s key; the stronger the match, the more of that token’s value flows into the result. In the sentence “The animal didn’t cross the street because it was too tired”, attention is what lets a model connect “it” to “animal” rather than “street”.</p>
+<p>Transformers run many of these attention “heads” side by side, and each is free to learn a different kind of relationship — grammar in one, references in another, topic in a third.</p>
+<p class="note"><b>Research note:</b> Self-attention compares every token with every other token, so its cost grows with the square of the input length. A lot of recent research — sparse attention, sliding windows and other efficient variants — is about reducing that cost for long documents.</p>
+<h2 id="s4">Why it scaled</h2>
+<p>Because a Transformer looks at all positions at once, it maps neatly onto GPUs, which are built for doing huge amounts of arithmetic in parallel. That made it practical to train much larger models on much more text. In 2020, researchers at OpenAI reported that language-model performance improved predictably as model size, data and compute grew — the “scaling laws” that shaped the next wave of investment.</p>
+<h2 id="s5">What it means now</h2>
+<p>The same basic architecture now sits behind large language models, image generators, speech systems and even protein-structure predictors. Knowing how attention works won’t tell you everything about a modern model — but it is the clearest place to start.</p>
+<div class="sources"><strong style="color:var(--ink)">Sources</strong><ol><li>Vaswani et al., “Attention Is All You Need”, NeurIPS, 2017 (arXiv:1706.03762)</li><li>Bahdanau, Cho &amp; Bengio, “Neural Machine Translation by Jointly Learning to Align and Translate”, 2014 (arXiv:1409.0473)</li><li>Hochreiter &amp; Schmidhuber, “Long Short-Term Memory”, <i>Neural Computation</i>, 1997</li><li>Kaplan et al., “Scaling Laws for Neural Language Models”, 2020 (arXiv:2001.08361)</li></ol></div>
+<div class="author-box"><span class="avatar">H</span><div><strong>Written by Harshita</strong><p>Harshita researches and writes about artificial intelligence — how the models work, the people who built them, and what they mean for everyone else.</p></div></div>
+</article>
+<aside class="side"><span>Share this piece</span><button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Link copied ✓'">Copy link</button><button>LinkedIn</button><button>X / Twitter</button><button onclick="print()">Download PDF</button></aside>
+</div></div>
+<section class="related"><div class="wrap"><h2>Keep reading</h2><div class="grid3">
+<a class="card" href="article.html" data-cat="genai"><div class="art" data-mono=""><img src="assets/img/embeddings.svg" alt="Clusters of word vectors in an embedding space" loading="lazy"></div><div class="body"><span class="tagline">Generative AI</span><h3>What a large language model actually does when it ‘thinks’</h3><div class="meta"><span>12 min read</span></div></div></a>
+<a class="card" href="article.html" data-cat="hardware"><div class="art" data-mono=""><img src="assets/img/chip-die.jpg" alt="Close-up photograph of a silicon chip die" loading="lazy"></div><div class="body"><span class="tagline">Hardware</span><h3>The chip race behind every AI model</h3><div class="meta"><span>12 min read</span></div></div></a>
+<a class="card" href="personality.html"><div class="art" data-mono=""><img src="assets/img/turing.jpg" alt="Portrait of Alan Turing" loading="lazy" class="portrait"></div><div class="body"><span class="tagline">Profile</span><h3>Alan Turing — full profile &amp; timeline</h3><div class="meta"><span>AI Pioneer</span></div></div></a>
+</div></div></section>
+
+</main>
+<section class="cta" id="subscribe"><div class="wrap"><div><div class="eyebrow" style="color:#f5f2eb">The Harshita letter</div><h2 style="margin-top:14px">AI, explained — once a fortnight.</h2></div><form onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Subscribe →</button></form></div></section>
+<footer class="footer" id="footer"><div class="wrap"><div class="footer-main"><div class="footer-about"><div class="footer-brand"><img src="assets/img/Harshita.ai-dark.png" height="40"></div><p>The personal writing home of Harshita — research-led articles, blogs and whitepapers on artificial intelligence and the technology shaping what comes next.</p><div class="socials"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="X">X</a></div></div><div class="footer-col"><strong>Explore</strong><a href="personalities.html">AI Pioneers</a><a href="articles.html">Topics</a><a href="harshita-ai-homepage.html#stories">Latest stories</a><a href="whitepapers.html">Research</a></div><div class="footer-col"><strong>Writing</strong><a href="articles.html">Articles</a><a href="blog.html">Blogs</a><a href="whitepapers.html">Whitepapers</a><a href="about.html#method">How I research</a></div><div class="footer-col"><strong>Company</strong><a href="about.html">About</a><a href="mailto:hello@harshita.ai">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div></div><div class="footer-bottom"><span>© 2026 Harshita.ai. All rights reserved.</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div></div></div></footer>
+<script>
+document.getElementById('menuToggle').onclick=()=>document.getElementById('mobilePanel').classList.toggle('open');
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+document.querySelectorAll('.filters').forEach(f=>f.addEventListener('click',e=>{if(!e.target.classList.contains('chip'))return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const k=e.target.dataset.f;document.querySelectorAll('[data-cat]').forEach(el=>el.style.display=(k==='all'||el.dataset.cat.split(' ').includes(k))?'':'none')}));
+</script>
+</body>
+</html>

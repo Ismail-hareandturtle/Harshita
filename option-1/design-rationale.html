@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Harshita.ai — Design Rationale</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e6df;font-family:'DM Sans',Arial,sans-serif;color:#171715}
+.board{width:1440px;margin:0 auto;background:#f7f5f0}
+.sec{padding:72px 96px;border-bottom:1px solid #d9d5cc}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#e85b22;margin-bottom:16px}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:84px;line-height:1;letter-spacing:-3px}
+h1 span,h2 span{color:#e85b22}
+h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:48px;line-height:1.05;letter-spacing:-1.6px;margin-bottom:20px}
+h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:24px;margin-bottom:10px}
+p{font-size:16px;line-height:1.65;color:#494640}
+.lead{font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.5;color:#373530;max-width:900px;margin-top:24px}
+.small{font-size:13px;color:#6d6a64;line-height:1.6}
+.row{display:flex;gap:24px}
+.col{flex:1}
+.card{flex:1;background:#fbfaf7;border:1px solid #d9d5cc;padding:28px}
+.quote{border-left:3px solid #e85b22;padding:6px 0 6px 22px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.4;margin-bottom:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;background:#171715;color:#fff;padding:5px 10px;margin-bottom:14px}
+.num{font-family:'Playfair Display',Georgia,serif;font-size:44px;color:#e85b22;line-height:1;margin-bottom:12px}
+.swatch{flex:1;border:1px solid #d9d5cc;background:#fbfaf7}
+.chip{height:150px;padding:18px;display:flex;align-items:flex-end;font-size:13px;font-weight:600}
+.sw-body{padding:20px}
+.hex{font-family:'DM Sans';font-size:13px;color:#6d6a64;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#6d6a64;padding:12px 16px;border-bottom:2px solid #171715}
+td{padding:16px;border-bottom:1px solid #d9d5cc;vertical-align:top;line-height:1.55;color:#373530}
+td b{color:#171715}
+.pass{color:#2f7a3d;font-weight:700}.warn{color:#b3541e;font-weight:700}
+.type-sample{background:#fbfaf7;border:1px solid #d9d5cc;padding:32px;flex:1}
+.footer{background:#171715;color:#f5f2eb;padding:56px 96px}
+.footer p{color:#b8b5ad}
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- COVER -->
+<div class="sec" style="padding-top:96px;padding-bottom:96px">
+  <div class="eyebrow">Harshita.ai · Design Rationale</div>
+  <h1>Why this design<span>.</span></h1>
+  <p class="lead">An explanation of the visual direction, references, colour palette, typography and page structure, and how each choice comes from the client brief.</p>
+</div>
+
+<!-- BRIEF -->
+<div class="sec">
+  <div class="eyebrow">01 · The brief</div>
+  <h2>What the client asked for</h2>
+  <div class="row" style="margin-top:20px">
+    <div class="card"><div class="quote">“Need a design for my website — with focus on writing articles / blogs / whitepapers.”</div><p class="small"><b>Design response:</b> treat the site as a publication, not a software product. Reading comes first.</p></div>
+    <div class="card"><div class="quote">“Light.”</div><p class="small"><b>Design response:</b> a warm, paper-like light theme with high-contrast text and a single accent colour.</p></div>
+    <div class="card"><div class="quote">“Research all big personalities please from varied fields.”</div><p class="small"><b>Design response:</b> a dedicated Personalities section with field filters, profiles and timelines.</p></div>
+  </div>
+  <p style="margin-top:24px"><b>Key insight:</b> Harshita is the only author. This is a personal editorial brand, not a multi-writer platform. So there is no sign-up or log-in, her name appears on every piece, and the main call to action is <b>Subscribe</b>.</p>
+</div>
+
+<!-- DIRECTION -->
+<div class="sec">
+  <div class="eyebrow">02 · Design direction</div>
+  <h2>A personal editorial <span>magazine</span></h2>
+  <p style="max-width:900px">The design follows the conventions of established editorial websites and print magazines: serif headlines, generous white space, a narrow reading column, black-and-white photography and minimal colour. Readers already associate these conventions with serious, well-researched writing, so the site signals credibility before a single word is read.</p>
+</div>
+
+<!-- REFERENCES -->
+<div class="sec">
+  <div class="eyebrow">03 · References &amp; inspiration</div>
+  <h2>What we looked at, and what we took</h2>
+  <table style="margin-top:20px">
+    <tr><th style="width:24%">Reference</th><th style="width:20%">Type</th><th>What we borrowed</th></tr>
+    <tr><td><b>The New Yorker</b></td><td>Magazine</td><td>Editorial serif typography, restrained layout, long-form article as the hero of the site.</td></tr>
+    <tr><td><b>Aeon</b></td><td>Essay publication</td><td>Calm reading experience, ideas-led storytelling, generous spacing around text.</td></tr>
+    <tr><td><b>Medium</b></td><td>Reading platform</td><td>Article page anatomy: ~680px reading column, author byline, read time, large body text.</td></tr>
+    <tr><td><b>The Marginalian</b> (Brain Pickings) &amp; <b>Farnam Street</b></td><td>Personal writer brands</td><td>Writing about great people and their ideas under one author's name. The closest match to Harshita’s concept.</td></tr>
+    <tr><td><b>Britannica / Wikipedia biographies</b></td><td>Reference</td><td>Personality profile structure: key-facts strip (born, died, known for) and a chronological timeline.</td></tr>
+    <tr><td><b>McKinsey Insights / Deloitte Insights</b></td><td>Research publishing</td><td>Whitepaper presentation: cover, summary, highlights and PDF download.</td></tr>
+    <tr><td><b>Substack</b></td><td>Newsletter platform</td><td>Newsletter subscription as the main conversion goal of a single-writer site.</td></tr>
+  </table>
+  <p class="small" style="margin-top:16px">These references are for direction only. No layouts, assets or code were copied.</p>
+</div>
+
+<!-- COLOUR -->
+<div class="sec">
+  <div class="eyebrow">04 · Colour palette</div>
+  <h2>Why these colours</h2>
+  <p style="max-width:900px;margin-bottom:28px">The palette has three neutrals that act like paper and ink, plus one accent colour. Keeping colour minimal leaves attention on the writing, the same way print magazines use colour sparingly.</p>
+  <div class="row">
+    <div class="swatch"><div class="chip" style="background:#f7f5f0;border-bottom:1px solid #d9d5cc">Paper</div><div class="sw-body"><div class="hex">#F7F5F0 · Background</div><p class="small">A warm off-white instead of pure white (#FFFFFF). Bright white produces more glare during long reading sessions. A slightly warm tone feels like book paper and supports the “Light” brief.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#f0eee8;border-bottom:1px solid #d9d5cc">Paper 2</div><div class="sw-body"><div class="hex">#F0EEE8 · Section background</div><p class="small">A slightly darker paper tone that separates sections (Personalities, Related reading) without hard borders or extra colours.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#171715;color:#fff">Ink</div><div class="sw-body"><div class="hex">#171715 · Text, buttons, footer</div><p class="small">A soft near-black instead of pure #000. It keeps very high contrast for readability but feels less harsh on the warm background, like printed ink.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#6d6a64;color:#fff">Muted</div><div class="sw-body"><div class="hex">#6D6A64 · Secondary text</div><p class="small">A warm grey for metadata (dates, read time, captions). It creates hierarchy so headlines and body text stand out.</p></div></div>
+    <div class="swatch"><div class="chip" style="background:#e85b22;color:#fff">Accent</div><div class="sw-body"><div class="hex">#E85B22 · Accent</div><p class="small">A warm editorial orange for curiosity, energy and warmth. It is used sparingly: the “.ai” in the logo, hover states, tags and highlights. Because it is rare, it guides the eye.</p></div></div>
+  </div>
+
+  <h3 style="margin-top:44px">Accessibility check (WCAG 2.1 contrast)</h3>
+  <table>
+    <tr><th>Combination</th><th>Contrast ratio</th><th>Result</th><th>Usage</th></tr>
+    <tr><td><b>Ink</b> on Paper</td><td>16.5 : 1</td><td class="pass">AAA ✓</td><td>Headlines and body text</td></tr>
+    <tr><td><b>Muted</b> on Paper</td><td>4.9 : 1</td><td class="pass">AA ✓</td><td>Metadata, captions</td></tr>
+    <tr><td><b>White</b> on Ink</td><td>18.0 : 1</td><td class="pass">AAA ✓</td><td>Primary buttons, footer</td></tr>
+    <tr><td><b>Accent</b> on Paper</td><td>3.2 : 1</td><td class="warn">AA large text only</td><td>Headline accents, icons, large text</td></tr>
+    <tr><td><b>White</b> on Accent</td><td>3.5 : 1</td><td class="warn">AA large text only</td><td>Button hover state</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px"><b>Recommendation:</b> for small accent text such as tags and links, use a darker shade like <b>#C2410C</b> (4.8 : 1 on Paper, 5.2 : 1 with white text). Both pass AA.</p>
+</div>
+
+<!-- TYPE -->
+<div class="sec">
+  <div class="eyebrow">05 · Typography</div>
+  <h2>Two typefaces, two jobs</h2>
+  <div class="row" style="margin-top:20px">
+    <div class="type-sample"><div class="tag">Headlines &amp; reading</div><div style="font-family:'Playfair Display';font-size:56px;letter-spacing:-2px;line-height:1">Playfair Display</div><p style="margin-top:16px">A high-contrast serif inspired by classic print. It gives headlines a magazine feel and signals depth and authority, which suits long-form articles and whitepapers.</p></div>
+    <div class="type-sample"><div class="tag">Interface &amp; metadata</div><div style="font-family:'DM Sans';font-size:56px;letter-spacing:-1.5px;line-height:1;font-weight:500">DM Sans</div><p style="margin-top:16px">A clean, modern sans-serif for navigation, buttons, tags and small text. It stays crisp at small sizes and adds the “.ai” modernity next to the classic serif.</p></div>
+  </div>
+  <p style="margin-top:22px"><b>Reading settings:</b> article body 19px, line-height 1.75, column width about 680px (roughly 65–75 characters per line, the commonly recommended range for comfortable reading).</p>
+</div>
+
+<!-- STRUCTURE -->
+<div class="sec">
+  <div class="eyebrow">06 · Site structure</div>
+  <h2>Every page has one clear job</h2>
+  <div class="row" style="margin-top:20px">
+    <div class="card"><div class="num">01</div><h3>Home</h3><p class="small">Introduces the brand, featured stories, personalities, writing formats and the newsletter.</p></div>
+    <div class="card"><div class="num">02</div><h3>Articles</h3><p class="small">Long reads. A featured story, a card grid and field filters.</p></div>
+    <div class="card"><div class="num">03</div><h3>Article page</h3><p class="small">Distraction-free reading with a table of contents, quotes, sources and an author box.</p></div>
+    <div class="card"><div class="num">04</div><h3>Blog</h3><p class="small">Shorter, personal notes in a simple dated list.</p></div>
+  </div>
+  <div class="row" style="margin-top:24px">
+    <div class="card"><div class="num">05</div><h3>Whitepapers</h3><p class="small">In-depth research with a cover, highlights and a PDF download.</p></div>
+    <div class="card"><div class="num">06</div><h3>Personalities</h3><p class="small">Big names across science, tech, leadership, business, arts, literature and sport.</p></div>
+    <div class="card"><div class="num">07</div><h3>Profile</h3><p class="small">Key facts, a timeline and all writing about that person.</p></div>
+    <div class="card"><div class="num">08</div><h3>About</h3><p class="small">Harshita’s story, her writing principles and a contact link.</p></div>
+  </div>
+</div>
+
+<!-- PRINCIPLES -->
+<div class="sec">
+  <div class="eyebrow">07 · Design principles</div>
+  <h2>The rules behind every decision</h2>
+  <div class="row" style="margin-top:20px">
+    <div class="card"><div class="num">→</div><h3>Content first</h3><p class="small">Minimal colour and decoration, so the writing is the hero.</p></div>
+    <div class="card"><div class="num">→</div><h3>Credibility</h3><p class="small">Editorial typography, visible sources and an author byline build trust in the research.</p></div>
+    <div class="card"><div class="num">→</div><h3>One author, one voice</h3><p class="small">No sign-up or multi-writer features. The site is clearly Harshita’s.</p></div>
+    <div class="card"><div class="num">→</div><h3>Timeless over trendy</h3><p class="small">Black-and-white imagery and classic type keep the site from looking dated as trends change.</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  <h2 style="color:#f5f2eb;margin-bottom:10px">In one line<span>.</span></h2>
+  <p style="font-family:'Playfair Display';font-size:22px;line-height:1.5;max-width:1000px">A personal editorial magazine: the reading experience of The New Yorker and Aeon, the personality focus of The Marginalian, and the single-writer brand of Substack, in a warm light theme built to put Harshita’s writing first.</p>
+</div>
+
+</div>
+</body>
+</html>
